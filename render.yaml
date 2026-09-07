@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: orchestraflow-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PRIMARY_AI_PROVIDER
+        value: openai
+      - key: FALLBACK_AI_PROVIDER
+        value: anthropic
+      - key: SECONDARY_FALLBACK_AI_PROVIDER
+        value: gemini
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: ANTHROPIC_MODEL
+        value: claude-3-5-sonnet-20241022
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash
+      - key: MAX_AGENT_ITERATIONS
+        value: "25"
+      - key: MAX_AGENT_RETRIES
+        value: "2"
+      - key: MAX_REVISIONS
+        value: "2"
+      - key: MAX_PROJECT_TASKS
+        value: "100"
+      # Set these in the Render dashboard (Environment tab) - never commit real keys:
+      # OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, DATABASE_URL (optional, Postgres)

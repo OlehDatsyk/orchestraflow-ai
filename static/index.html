@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OrchestraFlow AI</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎼</text></svg>" />
+<link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<div id="toast-container" class="toast-container"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">🎼</div>
+      <div class="brand-text">
+        <div class="brand-title">OrchestraFlow AI</div>
+        <div class="brand-subtitle">Multi-Agent Project Delivery</div>
+      </div>
+    </div>
+
+    <nav class="nav-groups">
+      <div class="nav-group">
+        <div class="nav-label">Overview</div>
+        <a class="nav-item" data-route="dashboard" href="#/dashboard"><span class="nav-icon">📊</span>Dashboard</a>
+        <a class="nav-item" data-route="projects" href="#/projects"><span class="nav-icon">📁</span>Projects</a>
+      </div>
+      <div class="nav-group" id="project-nav-group" hidden>
+        <div class="nav-label">Current Project</div>
+        <a class="nav-item" data-route="overview" href="#"><span class="nav-icon">🧭</span>Overview</a>
+        <a class="nav-item" data-route="milestones" href="#"><span class="nav-icon">🏁</span>Milestones</a>
+        <a class="nav-item" data-route="tasks" href="#"><span class="nav-icon">✅</span>Tasks</a>
+        <a class="nav-item" data-route="dependencies" href="#"><span class="nav-icon">🕸️</span>Dependencies</a>
+        <a class="nav-item" data-route="timeline" href="#"><span class="nav-icon">📅</span>Timeline</a>
+        <a class="nav-item" data-route="risks" href="#"><span class="nav-icon">⚠️</span>Risks</a>
+        <a class="nav-item" data-route="decisions" href="#"><span class="nav-icon">🧾</span>Decisions</a>
+        <a class="nav-item" data-route="agents" href="#"><span class="nav-icon">🤖</span>Agents</a>
+        <a class="nav-item" data-route="agent-runs" href="#"><span class="nav-icon">🗂️</span>Agent Runs</a>
+        <a class="nav-item" data-route="documents" href="#"><span class="nav-icon">📄</span>Documents</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">Platform</div>
+        <a class="nav-item" data-route="providers" href="#/providers"><span class="nav-icon">🔌</span>AI Providers</a>
+        <a class="nav-item" data-route="settings" href="#/settings"><span class="nav-icon">⚙️</span>Settings</a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">Built by Oleh Datsyk</div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-toggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-project" id="topbar-project"></div>
+      <div class="topbar-spacer"></div>
+      <div class="ai-pill" id="ai-status-pill">AI: checking...</div>
+    </header>
+
+    <main class="content" id="content">
+      <div class="loading-block">Loading OrchestraFlow AI...</div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" id="modal-root"></div>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/components.js"></script>
+<script src="/static/js/views.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
