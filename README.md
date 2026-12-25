@@ -356,3 +356,7 @@ GET    /api/settings PUT  /api/settings/provider-routing
 ---
 
 Built by **Oleh Datsyk**.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oleh Datsyk.
