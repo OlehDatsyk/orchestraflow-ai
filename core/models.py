@@ -22,7 +22,11 @@ def _uid() -> str:
 
 
 def now() -> dt.datetime:
-    return dt.datetime.utcnow()
+    """Current UTC time as a naive datetime, the form the columns store.
+
+    Replaces datetime.utcnow(), which is deprecated since Python 3.12.
+    """
+    return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
 
 
 class Project(Base):
