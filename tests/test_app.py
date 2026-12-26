@@ -219,7 +219,7 @@ def test_provider_fallback_chain(monkeypatch):
 
     def fake_get_provider_instance(name):
         return {"openai": FailingProvider(api_key="bad", model="gpt-4o-mini"),
-                "anthropic": WorkingProvider(api_key="good", model="claude-3-5-sonnet-20241022")}.get(name)
+                "anthropic": WorkingProvider(api_key="good", model="claude-opus-5-6")}.get(name)
 
     monkeypatch.setattr(router_mod, "get_provider_instance", fake_get_provider_instance)
     monkeypatch.setattr(router_mod, "default_chain", lambda: ["openai", "anthropic", "gemini"])

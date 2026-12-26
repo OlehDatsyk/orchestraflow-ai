@@ -28,7 +28,7 @@ class Settings:
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 
     OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip()
-    ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-20241022").strip()
+    ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-opus-5-6").strip()
     GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-1.5-flash").strip()
 
     PRIMARY_AI_PROVIDER = os.getenv("PRIMARY_AI_PROVIDER", "openai").strip().lower()
