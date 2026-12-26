@@ -447,3 +447,25 @@ def test_settings_provider_routing():
     assert r.status_code == 200
     r = client.get("/api/settings")
     assert r.json()["provider_routing"]["planning"] == "anthropic"
+
+
+def test_task_codes_stay_unique_after_a_delete(project):
+    pid = project["id"]
+    created = [client.post(f"/api/projects/{pid}/tasks", json={"title": f"T{i}"}).json() for i in range(3)]
+    assert [t["task_code"] for t in created] == ["TASK-001", "TASK-002", "TASK-003"]
+
+    assert client.delete(f"/api/tasks/{created[1]['id']}").status_code == 200
+    new = client.post(f"/api/projects/{pid}/tasks", json={"title": "After delete"}).json()
+    assert new["task_code"] == "TASK-004"
+
+    # AI-generated tasks are numbered the same way.
+    from orchestrator import _persist_tasks
+
+    db = SessionLocal()
+    try:
+        _persist_tasks(db, db.get(models.Project, pid), [{"id": "t1", "title": "AI task"}], {})
+        db.commit()
+    finally:
+        db.close()
+    codes = [t["task_code"] for t in client.get(f"/api/projects/{pid}/tasks").json()]
+    assert sorted(codes) == ["TASK-001", "TASK-003", "TASK-004", "TASK-005"]

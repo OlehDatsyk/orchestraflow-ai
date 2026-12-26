@@ -5,6 +5,7 @@ Persistent project state. This is the single source of truth for all
 project management data and agent execution history - the application
 never relies on in-memory or conversational state alone.
 """
+import re
 import uuid
 import datetime as dt
 
@@ -103,6 +104,21 @@ class Task(Base):
     created_at = Column(DateTime, default=now)
     updated_at = Column(DateTime, default=now, onupdate=now)
 
+
+
+_TASK_CODE = re.compile(r"TASK-(\d+)")
+
+
+def next_task_number(db, project_id: str) -> int:
+    """Number for the next TASK-nnn code in a project.
+
+    One past the highest number already used, rather than the task count:
+    after a task is deleted the count drops, and count + 1 would repeat
+    the code of a task that still exists.
+    """
+    codes = db.query(Task.task_code).filter_by(project_id=project_id).all()
+    used = [int(m.group(1)) for (code,) in codes if (m := _TASK_CODE.fullmatch(code or ""))]
+    return max(used, default=0) + 1
 
 class TaskDependency(Base):
     __tablename__ = "task_dependencies"
