@@ -20,7 +20,7 @@ from typing import List, Optional
 
 from fastapi import FastAPI, Depends, HTTPException, BackgroundTasks, Response
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
 from core.config import settings
@@ -29,7 +29,7 @@ from core import models, schemas
 from core.dependency_engine import DependencyGraph
 from core.health_score import compute_health_score
 from core.templates import TEMPLATES
-from agents.registry import list_agents, get_agent, AGENT_ORDER
+from agents.registry import list_agents, AGENT_ORDER
 from providers.router import provider_status, get_provider_instance, PROVIDER_REGISTRY, \
     get_agent_provider_setting, set_agent_provider_setting
 import orchestrator
@@ -373,7 +373,7 @@ def list_tasks(project_id: str, db: Session = Depends(get_db)):
 
 @app.post("/api/projects/{project_id}/tasks")
 def create_task(project_id: str, payload: schemas.TaskCreate, db: Session = Depends(get_db)):
-    project = _get_or_404(db, models.Project, project_id, "Project")
+    _get_or_404(db, models.Project, project_id, "Project")
     existing_count = db.query(models.Task).filter_by(project_id=project_id).count()
     if existing_count >= settings.MAX_PROJECT_TASKS:
         raise HTTPException(status_code=400, detail=f"Project task limit reached ({settings.MAX_PROJECT_TASKS}).")
