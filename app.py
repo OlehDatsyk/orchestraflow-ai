@@ -379,7 +379,7 @@ def create_task(project_id: str, payload: schemas.TaskCreate, db: Session = Depe
         raise HTTPException(status_code=400, detail=f"Project task limit reached ({settings.MAX_PROJECT_TASKS}).")
     data = payload.model_dump()
     deps = data.pop("dependencies", [])
-    row = models.Task(project_id=project_id, task_code=f"TASK-{existing_count + 1:03d}",
+    row = models.Task(project_id=project_id, task_code=f"TASK-{models.next_task_number(db, project_id):03d}",
                         ai_generated=False, accepted=True, **data)
     db.add(row)
     db.flush()

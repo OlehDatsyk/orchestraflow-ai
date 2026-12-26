@@ -183,12 +183,13 @@ def _persist_tasks(db: Session, project: models.Project, tasks: list[dict], titl
     existing_count = db.query(models.Task).filter_by(project_id=project.id).count()
     budget_left = max(0, settings.MAX_PROJECT_TASKS - existing_count)
     tasks = tasks[:budget_left]
+    first_number = models.next_task_number(db, project.id)
 
     for i, t in enumerate(tasks):
         row = models.Task(
             project_id=project.id,
             milestone_id=title_to_milestone.get(t.get("milestone_title", "")),
-            task_code=f"TASK-{existing_count + i + 1:03d}",
+            task_code=f"TASK-{first_number + i:03d}",
             title=t["title"], description=t.get("description", ""), phase=t.get("phase", ""),
             priority=t.get("priority", "medium"), status="todo",
             estimated_hours=t.get("estimated_hours", 4),
