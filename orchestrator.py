@@ -14,7 +14,6 @@ The real orchestration layer. This module:
 from __future__ import annotations
 import json
 import uuid
-import datetime as dt
 from typing import Optional
 
 from sqlalchemy.orm import Session
@@ -101,16 +100,16 @@ def summarize_output(agent_name: str, output: dict) -> str:
 def run_agent(db: Session, project: models.Project, run_group_id: str, agent, context: dict):
     run_row = models.AgentRun(
         project_id=project.id, run_group_id=run_group_id, agent_name=agent.name,
-        status="running", started_at=dt.datetime.utcnow(),
+        status="running", started_at=models.now(),
         input_summary=f"context keys: {', '.join(context.keys())}",
     )
     db.add(run_row)
     db.commit()
     db.refresh(run_row)
 
-    start = dt.datetime.utcnow()
+    start = models.now()
     result = agent.run(db, context)
-    end = dt.datetime.utcnow()
+    end = models.now()
 
     run_row.completed_at = end
     run_row.duration_ms = int((end - start).total_seconds() * 1000)

@@ -11,7 +11,6 @@ This file is the single FastAPI entrypoint. It must remain importable as
 work unmodified.
 """
 from __future__ import annotations
-import datetime as dt
 import json
 import re
 from collections import defaultdict
@@ -739,7 +738,7 @@ def generate_report(project_id: str, payload: schemas.ReportGenerate, db: Sessio
         final_content = _markdown_to_txt(md_content)
     else:  # json
         final_content = json.dumps({"title": title, "report_type": payload.report_type,
-                                      "generated_at": dt.datetime.utcnow().isoformat(), "content": md_content}, indent=2)
+                                      "generated_at": models.now().isoformat(), "content": md_content}, indent=2)
 
     row = models.Report(project_id=project_id, report_type=payload.report_type, format=payload.format,
                           title=title, content=final_content)
